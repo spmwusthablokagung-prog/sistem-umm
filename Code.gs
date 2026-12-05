@@ -24,5 +24,6 @@ function save(ss,d){
   put(ss,'Penitip',['Nama','No. WhatsApp','Jadwal setoran','Sisa saldo'],d.cons.map(c=>[c.name,c.phone||'',c.sch?c.sch.t+' '+c.sch.v:'',c.saldo||0]));
   put(ss,'Titipan',['Tanggal','Penitip','Barang','Titip','Sisa','Laku','Harga jual','Harga setor','Omzet','Hak penitip','Laba UMM'],d.tit.map(t=>{const k=t.sisa!=null,l=k?t.qty-t.sisa:'';return [t.date,t.cname,t.iname,t.qty,k?t.sisa:'',l,t.price,t.cost,k?l*t.price:'',k?l*t.cost:'',k?l*(t.price-t.cost):'']}));
   put(ss,'Setoran',['Tanggal','Penitip','Jumlah titipan','Total titipan','Potongan','Dibayarkan','Sisa saldo','Catatan'],(d.pay||[]).map(p=>[p.date,p.cname,p.count,p.gross,p.cut,p.amount,p.left||0,p.note||'']));
+  put(ss,'Pengeluaran',['Tanggal','Kategori','Keterangan','Jumlah'],(d.exp||[]).map(e=>[e.date,e.cat,e.note||'',e.amt]));
 }
 function load(ss){const s=ss.getSheetByName('_data');if(!s||s.getLastRow()<1)return null;return JSON.parse(s.getRange(1,1,s.getLastRow(),1).getValues().map(r=>String(r[0]).slice(1)).join(''))}
